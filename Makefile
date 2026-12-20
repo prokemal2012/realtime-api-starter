@@ -14,3 +14,8 @@ publish:
 	$(PY) -m examples.client publish $(or $(CHANNEL),demo)
 backup:
 	$(PY) -m app.backup
+
+.PHONY: new
+export NAME
+new:
+	bash deploy/new-project.sh "$$NAME"

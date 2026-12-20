@@ -4,6 +4,17 @@ Build a live dashboard, chat service, device monitor or another event-driven app
 
 The server knows only **channels**, **events** and **credentials**. The examples live in a separate client. You can delete the examples without changing the server.
 
+## Start a new project
+
+```sh
+git clone https://github.com/prokemal2012/realtime-api-starter.git
+cd realtime-api-starter
+make new NAME=my-dashboard
+cd ../my-dashboard
+```
+
+This exports the committed source into a new sibling directory and stages the files in a fresh Git repository with no remote, credentials, database or previous history. Existing directories are never overwritten. You can also run the starter directly from a clone.
+
 ## Quick start
 
 Use Linux with Python 3.12, python3-venv and Make. From the project root run
