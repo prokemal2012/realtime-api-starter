@@ -1,0 +1,35 @@
+[Unit]
+Description=Realtime API
+After=local-fs.target
+[Service]
+DynamicUser=yes
+StateDirectory=realtime-api
+StateDirectoryMode=0700
+UMask=0077
+WorkingDirectory=/opt/realtime-api
+Environment=DATA_DIR=/var/lib/realtime-api
+EnvironmentFile=/etc/realtime-api.env
+LoadCredential=access.json:/etc/realtime-api/access.json
+ExecStart=/opt/realtime-api/.venv/bin/python -m app.server
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+LimitNOFILE=8192
+LimitCORE=0
+MemoryHigh=1400000000
+MemoryMax=1600000000
+MemorySwapMax=0
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+CapabilityBoundingSet=
+[Install]
+WantedBy=multi-user.target
